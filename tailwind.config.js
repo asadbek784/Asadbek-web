@@ -1,54 +1,31 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        cyber: {
-          dark: '#0a0a0f',
-          darker: '#050508',
-          black: '#020203',
-          blue: '#00d4ff',
-          purple: '#a855f7',
-          pink: '#ec4899',
-          cyan: '#06b6d4',
-          neon: '#39ff14',
-        },
-        glass: {
-          light: 'rgba(255, 255, 255, 0.05)',
-          medium: 'rgba(255, 255, 255, 0.1)',
-          heavy: 'rgba(255, 255, 255, 0.15)',
-          border: 'rgba(255, 255, 255, 0.1)',
-        }
+        background: '#060608',
+        'bg-2':     '#0c0c12',
+        acid:       '#b8ff3c',
+        indigo:     '#6c6cff',
+        rose:       '#ff4d6d',
+        amber:      '#ffab00',
+        'text-1':   '#f0f0f8',
+        'text-2':   '#8888a8',
+        'text-3':   '#505068',
+        // Legacy aliases so old sed-replaced classes still compile
+        'neon-cyan':    '#b8ff3c',
+        'neon-purple':  '#6c6cff',
+        'neon-pink':    '#ff4d6d',
+        'text-primary': '#f0f0f8',
+        'text-secondary':'#8888a8',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        display: ['"Clash Display"', 'sans-serif'],
+        body:    ['"Cabinet Grotesk"', 'sans-serif'],
+        mono:    ['"Instrument Mono"', 'monospace'],
       },
-      animation: {
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
-        glow: {
-          '0%': { boxShadow: '0 0 5px #00d4ff, 0 0 10px #00d4ff' },
-          '100%': { boxShadow: '0 0 20px #00d4ff, 0 0 30px #00d4ff' },
-        }
-      },
-      backdropBlur: {
-        xs: '2px',
-      }
     },
   },
-  plugins: [
-    require('@tailwindcss/forms'),
-  ],
+  plugins: [],
 }

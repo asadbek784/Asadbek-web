@@ -1,19 +1,11 @@
-export interface SiteSettings {
-  id: string;
-  site_name: string;
-  site_title: string;
-  logo_url: string | null;
-  created_at: string;
-}
-
 export interface HeroSection {
   id: string;
   title: string;
   subtitle: string;
-  cta_primary: string;
-  cta_secondary: string;
-  background_type: 'particles' | 'gradient' | 'solid';
-  created_at: string;
+  cta_primary_label: string;
+  cta_primary_url: string;
+  cta_secondary_label: string;
+  cta_secondary_url: string;
 }
 
 export interface AboutSection {
@@ -21,8 +13,7 @@ export interface AboutSection {
   biography: string;
   experience_years: number;
   location: string;
-  profile_image: string | null;
-  created_at: string;
+  profile_image_url: string | null;
 }
 
 export interface Skill {
@@ -30,8 +21,8 @@ export interface Skill {
   name: string;
   icon_key: string;
   proficiency: number;
-  category: 'frontend' | 'backend' | 'design' | 'tools' | 'other';
-  created_at: string;
+  category: string;
+  sort_order: number;
 }
 
 export interface Project {
@@ -41,11 +32,10 @@ export interface Project {
   short_description: string;
   full_description: string;
   thumbnail_url: string | null;
-  featured: boolean;
   github_url: string | null;
   live_url: string | null;
-  created_at: string;
-  images?: ProjectImage[];
+  featured: boolean;
+  sort_order: number;
 }
 
 export interface ProjectImage {
@@ -60,7 +50,7 @@ export interface SocialLink {
   platform: string;
   url: string;
   icon_key: string;
-  visible: boolean;
+  is_visible: boolean;
   sort_order: number;
 }
 
@@ -68,21 +58,69 @@ export interface SEOSettings {
   id: string;
   meta_title: string;
   meta_description: string;
-  keywords: string;
-  og_image_url: string | null;
+  keywords: string[];
 }
 
-export interface User {
+export interface SiteSettings {
   id: string;
-  email: string;
-  role: 'admin' | 'user';
+  site_name: string;
+  logo_url: string | null;
+  favicon_url: string | null;
 }
 
-export type ContentSection = 'hero' | 'about' | 'skills' | 'projects' | 'social' | 'seo';
-
-export interface DashboardStats {
-  totalProjects: number;
-  totalSkills: number;
-  totalViews: number;
-  recentProjects: Project[];
+export interface Profile {
+  id: string;
+  role: 'admin' | 'viewer';
 }
+
+export type Database = {
+  public: {
+    Tables: {
+      hero_section: {
+        Row: HeroSection;
+        Insert: Omit<HeroSection, 'id'> & { id?: string };
+        Update: Partial<HeroSection>;
+      };
+      about_section: {
+        Row: AboutSection;
+        Insert: Omit<AboutSection, 'id'> & { id?: string };
+        Update: Partial<AboutSection>;
+      };
+      skills: {
+        Row: Skill;
+        Insert: Omit<Skill, 'id'> & { id?: string };
+        Update: Partial<Skill>;
+      };
+      projects: {
+        Row: Project;
+        Insert: Omit<Project, 'id'> & { id?: string };
+        Update: Partial<Project>;
+      };
+      project_images: {
+        Row: ProjectImage;
+        Insert: Omit<ProjectImage, 'id'> & { id?: string };
+        Update: Partial<ProjectImage>;
+      };
+      social_links: {
+        Row: SocialLink;
+        Insert: Omit<SocialLink, 'id'> & { id?: string };
+        Update: Partial<SocialLink>;
+      };
+      seo_settings: {
+        Row: SEOSettings;
+        Insert: Omit<SEOSettings, 'id'> & { id?: string };
+        Update: Partial<SEOSettings>;
+      };
+      site_settings: {
+        Row: SiteSettings;
+        Insert: Omit<SiteSettings, 'id'> & { id?: string };
+        Update: Partial<SiteSettings>;
+      };
+      profiles: {
+        Row: Profile;
+        Insert: Omit<Profile, 'id'> & { id?: string };
+        Update: Partial<Profile>;
+      };
+    };
+  };
+};

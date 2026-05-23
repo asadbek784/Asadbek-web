@@ -55,31 +55,40 @@ export const slideInRight: Variants = {
   },
 };
 
-export const heroTextReveal: Variants = {
-  hidden: { opacity: 0, y: 50, filter: 'blur(10px)' },
+export const modalVariants: Variants = {
+  hidden: { opacity: 0, scale: 0.95, y: 20 },
   visible: {
     opacity: 1,
+    scale: 1,
     y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+  },
+  exit: {
+    opacity: 0,
+    scale: 0.95,
+    y: 20,
+    transition: { duration: 0.2 },
   },
 };
 
-export const cardHover = {
-  rest: { scale: 1 },
-  hover: {
-    scale: 1.02,
-    transition: { duration: 0.3, ease: 'easeOut' },
-  },
-};
-
-export const glowPulse: Variants = {
+export const pageTransition: Variants = {
+  initial: { opacity: 0, y: 20 },
   animate: {
-    boxShadow: [
-      '0 0 20px rgba(0, 212, 255, 0.2)',
-      '0 0 40px rgba(0, 212, 255, 0.4)',
-      '0 0 20px rgba(0, 212, 255, 0.2)',
-    ],
-    transition: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
   },
+  exit: {
+    opacity: 0,
+    y: -20,
+    transition: { duration: 0.3 },
+  },
+};
+
+export const progressBarVariants: Variants = {
+  hidden: { width: 0 },
+  visible: (value: number) => ({
+    width: `${value}%`,
+    transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1] },
+  }),
 };
